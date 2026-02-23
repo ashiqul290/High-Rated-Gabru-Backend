@@ -28,9 +28,15 @@ exports.updateCategoryController = asyncHandler(async (req, res) => {
   let { id } = req.params;
   let { name } = req.body;
 
+  let slug = slugify(name, {
+    replacement: "-", // replace spaces with replacement character, defaults to `-`
+    remove: undefined, // remove characters that match regex, defaults to `undefined`
+    lower: true, // convert to lower case, defaults to `false`
+    trim: true, // trim leading and trailing replacement chars, defaults to `true`
+  });
   let update = await categoryModel.findOneAndUpdate(
     { _id: id },
-    { name },
+    { name , slug },
     { new: true },
   );
   apiResponse(res, 200, "category updated", update);

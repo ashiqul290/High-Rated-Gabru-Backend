@@ -2,10 +2,10 @@ const mongoose = require("mongoose");
 
 const productSchema = new mongoose.Schema(
   {
-    category: {
+    category: [{
       type: mongoose.Types.ObjectId,
-      required: [true, "category is required"],
-    },
+      ref: "Category",
+    }],
     title: {
       type: String,
       trim: true,
@@ -13,16 +13,14 @@ const productSchema = new mongoose.Schema(
     },
     image: {
       type: String,
-      required: [true, "image is required"],
     },
     description: {
       type: String,
-      required: [true, "description is required"],
     },
     slug: {
       type: String,
-        trim: true,
-    }
+      trim: true,
+    },
   },
   {
     timestamps: true,

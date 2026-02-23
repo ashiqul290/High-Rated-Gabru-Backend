@@ -7,6 +7,13 @@ const categorySchema = new mongoose.Schema(
       trim: true,
       required: [true, "name is required"],
     },
+   subproduct: [
+        {
+          type: mongoose.Types.ObjectId,
+          ref: "Product",
+        },
+      ],
+      
     slug: {
       type: String,
         trim: true,
